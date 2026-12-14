@@ -1,0 +1,5 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+0 2 * * * root /usr/local/bin/backup-brsmv07.sh >> /var/log/brsmv07-backup.log 2>&1
+0 4 * * 1 root /usr/local/bin/restore-brsmv07.sh "$(ls -1t /mnt/gapou-backups/IT/backups/DB_Brsmv07/full_Brsmv07_*.dump | head -1)" confectionery_brsmv07_check >> /var/log/brsmv07-restore-check.log 2>&1

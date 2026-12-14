@@ -1,0 +1,21 @@
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens18:
+      dhcp4: false
+      dhcp6: false
+  vlans:
+    ens18.101:
+      id: 101
+      link: ens18
+      addresses:
+        - 10.1.2.254/24
+      routes:
+        - to: default
+          via: 10.1.2.1
+      nameservers:
+        addresses:
+          - 10.1.2.1
+          - 1.1.1.1
+      mtu: 1500

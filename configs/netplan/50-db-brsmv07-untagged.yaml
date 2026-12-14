@@ -1,0 +1,17 @@
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens18:
+      dhcp4: false
+      dhcp6: false
+      addresses:
+        - 10.1.2.254/24
+      routes:
+        - to: default
+          via: 10.1.2.1
+      nameservers:
+        addresses:
+          - 10.1.2.1
+          - 1.1.1.1
+      mtu: 1500
